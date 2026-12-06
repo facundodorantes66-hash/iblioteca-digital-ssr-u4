@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section aria-labelledby="sec-editar-usuario">
+    <h2 id="sec-editar-usuario">Editar usuario</h2>
+    <form class="crud-form" action="/usuarios/editar/{{ usuario.id }}" method="post">
+        <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" name="nombre" value="{{ usuario.nombre }}" required>
+        </div>
+        <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" name="correo" value="{{ usuario.correo }}" required>
+        </div>
+        <button type="submit">Actualizar usuario</button>
+        <a class="btn" href="/">Volver</a>
+    </form>
+</section>
+
+{% endblock %}

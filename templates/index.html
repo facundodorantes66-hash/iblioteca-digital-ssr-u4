@@ -1,135 +1,187 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section>
-    <h2>Libros</h2>
-    <form action="/libros/crear" method="post">
-        <input type="text" name="titulo" placeholder="Titulo" required>
-        <input type="text" name="autor" placeholder="Autor" required>
-        <input type="text" name="categoria" placeholder="Categoria" required>
-        <input type="number" name="stock" min="0" value="1" required>
+<section aria-labelledby="sec-libros">
+    <h2 id="sec-libros">Libros</h2>
+    <form class="crud-form" action="/libros/crear" method="post">
+        <div class="field">
+            <label for="titulo">Título</label>
+            <input id="titulo" type="text" name="titulo" placeholder="Ej. Redes de Computadoras" required>
+        </div>
+        <div class="field">
+            <label for="autor">Autor</label>
+            <input id="autor" type="text" name="autor" placeholder="Ej. Andrew S. Tanenbaum" required>
+        </div>
+        <div class="field">
+            <label for="categoria">Categoría</label>
+            <input id="categoria" type="text" name="categoria" placeholder="Ej. Redes" required>
+        </div>
+        <div class="field field-short">
+            <label for="stock">Stock</label>
+            <input id="stock" type="number" name="stock" min="0" value="1" required>
+        </div>
         <button type="submit">Guardar libro</button>
     </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Titulo</th>
-                <th>Autor</th>
-                <th>Categoria</th>
-                <th>Stock</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for libro in libros %}
-            <tr>
-                <td>{{ libro.id }}</td>
-                <td>{{ libro.titulo }}</td>
-                <td>{{ libro.autor }}</td>
-                <td>{{ libro.categoria }}</td>
-                <td>{{ libro.stock }}</td>
-                <td class="actions">
-                    <a href="/libros/editar/{{ libro.id }}">Editar</a>
-                    <form action="/libros/eliminar/{{ libro.id }}" method="post" style="margin:0;">
-                        <button type="submit">Eliminar</button>
-                    </form>
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="6">Sin libros registrados.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Título</th>
+                    <th scope="col">Autor</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for libro in libros %}
+                <tr>
+                    <td>{{ libro.id }}</td>
+                    <td>{{ libro.titulo }}</td>
+                    <td>{{ libro.autor }}</td>
+                    <td>{{ libro.categoria }}</td>
+                    <td>{{ libro.stock }}</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn" href="/libros/editar/{{ libro.id }}">Editar</a>
+                            <form class="inline-form" action="/libros/eliminar/{{ libro.id }}" method="post">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Sin libros registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 
-<section>
-    <h2>Usuarios</h2>
-    <form action="/usuarios/crear" method="post">
-        <input type="text" name="nombre" placeholder="Nombre completo" required>
-        <input type="email" name="correo" placeholder="Correo electronico" required>
+<section aria-labelledby="sec-usuarios">
+    <h2 id="sec-usuarios">Usuarios</h2>
+    <form class="crud-form" action="/usuarios/crear" method="post">
+        <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" name="nombre" placeholder="Ej. Ana Torres" required>
+        </div>
+        <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" name="correo" placeholder="Ej. ana.torres@correo.com" required>
+        </div>
         <button type="submit">Registrar usuario</button>
     </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Correo</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for u in usuarios %}
-            <tr>
-                <td>{{ u.id }}</td>
-                <td>{{ u.nombre }}</td>
-                <td>{{ u.correo }}</td>
-            </tr>
-            {% else %}
-            <tr><td colspan="3">Sin usuarios registrados.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Correo electrónico</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.nombre }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn" href="/usuarios/editar/{{ u.id }}">Editar</a>
+                            <form class="inline-form" action="/usuarios/eliminar/{{ u.id }}" method="post">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Sin usuarios registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 
-<section>
-    <h2>Prestamos y devoluciones</h2>
-    <form action="/prestamos/crear" method="post">
-        <select name="libro_id" required>
-            <option value="">Selecciona un libro</option>
-            {% for libro in libros %}
-                {% if libro.stock > 0 %}
-                <option value="{{ libro.id }}">{{ libro.titulo }} (Stock: {{ libro.stock }})</option>
-                {% endif %}
-            {% endfor %}
-        </select>
+<section aria-labelledby="sec-prestamos">
+    <h2 id="sec-prestamos">Préstamos y devoluciones</h2>
+    <form class="crud-form" action="/prestamos/crear" method="post">
+        <div class="field">
+            <label for="libro_id">Libro disponible</label>
+            <select id="libro_id" name="libro_id" required>
+                <option value="">Selecciona un libro</option>
+                {% for libro in libros %}
+                    {% if libro.stock > 0 %}
+                    <option value="{{ libro.id }}">{{ libro.titulo }} (Stock: {{ libro.stock }})</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
 
-        <select name="usuario_id" required>
-            <option value="">Selecciona un usuario</option>
-            {% for u in usuarios %}
-            <option value="{{ u.id }}">{{ u.nombre }}</option>
-            {% endfor %}
-        </select>
+        <div class="field">
+            <label for="usuario_id">Usuario</label>
+            <select id="usuario_id" name="usuario_id" required>
+                <option value="">Selecciona un usuario</option>
+                {% for u in usuarios %}
+                <option value="{{ u.id }}">{{ u.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
 
-        <button type="submit">Registrar prestamo</button>
+        <button type="submit">Registrar préstamo</button>
     </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Libro</th>
-                <th>Usuario</th>
-                <th>Fecha</th>
-                <th>Estado</th>
-                <th>Accion</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for p in prestamos %}
-            <tr>
-                <td>{{ p.id }}</td>
-                <td>{{ p.libro }}</td>
-                <td>{{ p.usuario }}</td>
-                <td>{{ p.fecha_prestamo }}</td>
-                <td>{{ p.estado }}</td>
-                <td>
-                    {% if p.estado == 'Prestado' %}
-                    <form action="/prestamos/devolver/{{ p.id }}" method="post" style="margin:0;">
-                        <button type="submit">Marcar devuelto</button>
-                    </form>
-                    {% else %}
-                    Devuelto
-                    {% endif %}
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="6">Sin prestamos registrados.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Libro</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in prestamos %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.libro }}</td>
+                    <td>{{ p.usuario }}</td>
+                    <td>{{ p.fecha_prestamo }}</td>
+                    <td>{{ p.estado }}</td>
+                    <td>
+                        <div class="actions">
+                            {% if p.estado == 'Prestado' %}
+                            <form class="inline-form" action="/prestamos/devolver/{{ p.id }}" method="post">
+                                <button type="submit">Marcar devuelto</button>
+                            </form>
+                            {% else %}
+                            <span>Devuelto</span>
+                            {% endif %}
+                            <form class="inline-form" action="/prestamos/eliminar/{{ p.id }}" method="post">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Sin préstamos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 
 {% endblock %}

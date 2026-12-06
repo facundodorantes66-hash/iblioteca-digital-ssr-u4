@@ -17,5 +17,5 @@ CREATE TABLE IF NOT EXISTS prestamos (
     libro_id INTEGER NOT NULL REFERENCES libros(id) ON DELETE CASCADE,
     usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
     fecha_prestamo DATE NOT NULL DEFAULT CURRENT_DATE,
-    estado VARCHAR(20) NOT NULL DEFAULT 'Prestado'
+    estado VARCHAR(20) NOT NULL DEFAULT 'Prestado' CHECK (estado IN ('Prestado', 'Devuelto'))
 );

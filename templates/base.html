@@ -5,21 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital SSR</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 24px; background: #ffffff; color: #111111; }
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; margin: 24px; background: #ffffff; color: #111111; }
         h1, h2 { margin-top: 0; }
-        section { margin-bottom: 32px; }
-        form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        input, select, button { padding: 8px 10px; border: 1px solid #333333; background: #ffffff; color: #111111; }
-        button { cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
-        th { background: #f4f4f4; }
-        .actions { display: flex; gap: 6px; align-items: center; }
-        a { color: #111111; text-decoration: none; border: 1px solid #333333; padding: 6px 10px; }
+        h1 { font-size: 1.75rem; margin-bottom: 20px; }
+        h2 { font-size: 1.3rem; margin-bottom: 12px; }
+        section { margin-bottom: 36px; }
+        form.crud-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+        .field { display: flex; flex-direction: column; gap: 4px; min-width: 160px; flex: 1 1 180px; }
+        .field-short { max-width: 120px; min-width: 90px; }
+        label { font-size: 0.9rem; font-weight: bold; }
+        input, select, button, a.btn { font-family: inherit; font-size: 0.95rem; padding: 8px 12px; border: 1px solid #222222; background: #ffffff; color: #111111; border-radius: 2px; min-height: 38px; }
+        button, a.btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+        button[type="submit"], a.btn-primary { background: #111111; color: #ffffff; }
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table { width: 100%; min-width: 600px; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #888888; padding: 8px 10px; text-align: left; vertical-align: middle; }
+        th { background: #f2f2f2; color: #111111; font-weight: bold; }
+        .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .inline-form { display: inline; margin: 0; }
+        .notice { padding: 10px 12px; border: 1px solid #444444; background: #f7f7f7; margin-bottom: 12px; }
+        :focus-visible { outline: 3px solid #111111; outline-offset: 2px; }
+        @media (max-width: 640px) {
+            body { margin: 14px; font-size: 15px; }
+            form.crud-form { flex-direction: column; align-items: stretch; }
+            .field, .field-short { max-width: none; min-width: 0; width: 100%; }
+            button, a.btn { width: 100%; }
+            .actions button, .actions a.btn { width: auto; }
+        }
     </style>
 </head>
 <body>
-    <h1>Biblioteca Digital SSR</h1>
-    {% block content %}{% endblock %}
+    <main id="contenido-principal">
+        <h1>Biblioteca Digital SSR</h1>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

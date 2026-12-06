@@ -1,12 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Editar libro</h2>
-<form action="/libros/editar/{{ libro.id }}" method="post">
-    <input type="text" name="titulo" value="{{ libro.titulo }}" required>
-    <input type="text" name="autor" value="{{ libro.autor }}" required>
-    <input type="text" name="categoria" value="{{ libro.categoria }}" required>
-    <input type="number" name="stock" min="0" value="{{ libro.stock }}" required>
-    <button type="submit">Actualizar</button>
-    <a href="/">Cancelar</a>
-</form>
+
+<section aria-labelledby="sec-editar-libro">
+    <h2 id="sec-editar-libro">Editar libro</h2>
+    <form class="crud-form" action="/libros/editar/{{ libro.id }}" method="post">
+        <div class="field">
+            <label for="titulo">Título</label>
+            <input id="titulo" type="text" name="titulo" value="{{ libro.titulo }}" required>
+        </div>
+        <div class="field">
+            <label for="autor">Autor</label>
+            <input id="autor" type="text" name="autor" value="{{ libro.autor }}" required>
+        </div>
+        <div class="field">
+            <label for="categoria">Categoría</label>
+            <input id="categoria" type="text" name="categoria" value="{{ libro.categoria }}" required>
+        </div>
+        <div class="field field-short">
+            <label for="stock">Stock</label>
+            <input id="stock" type="number" name="stock" min="0" value="{{ libro.stock }}" required>
+        </div>
+        <button type="submit">Actualizar libro</button>
+        <a class="btn" href="/">Volver</a>
+    </form>
+</section>
+
 {% endblock %}
